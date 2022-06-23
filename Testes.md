@@ -8,3 +8,6 @@
 ## Principais funções
 
 # Quais testes devem ser feitos?
+
+# Como fazer os testes
+## Exemplos
