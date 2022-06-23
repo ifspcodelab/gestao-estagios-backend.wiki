@@ -4,7 +4,7 @@
 
 2. Atualizar localmente: `git pull`
 
-3. Voltar para a branch de trabalho: `git chekout feature/add-validity-to-curriculum`
+3. Voltar para a branch de trabalho: `git chekout feature/nome-da-sua-branch`
 
 4. Fazer o rebase com a branch develop: `git rebase develop`
 
@@ -30,4 +30,4 @@
 
 13. Após o rebase no GitHub, fechar Issue e Pull request, então deletar a branch no GitHub.
 
-14. Para apagar a branch localmente use: `git branch -D feature/add-validity-to-curriculum`
+14. Para apagar a branch localmente use: `git branch -D feature/nome-da-sua-branch`
