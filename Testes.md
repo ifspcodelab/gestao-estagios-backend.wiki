@@ -11,3 +11,4 @@
 
 # Como fazer os testes
 ## Exemplos
+## Boas práticas 
