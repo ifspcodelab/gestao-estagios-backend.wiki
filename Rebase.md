@@ -8,13 +8,13 @@
 
 4. Fazer o rebase com a branch develop: `git rebase develop`
 
-5. Resolver conflitos se houver.
+5. Resolver conflitos, se houver.
 
 6. Testar o código para ver se o funcionamento está correto.
 
 7. Adicionar as modificações que resolvem o conflito: `git add .`
 
-8. Continuar com o rebase até o fim ou encontrar outro conflito: `git rebase --continue`
+8. Continuar com o rebase até o fim ou até encontrar outro conflito: `git rebase --continue`
 
    1. Caso ocorra um novo conflito, retorne ao passo 5.
 
@@ -24,10 +24,10 @@
 
 10. Retornar para a branch develop: `git checkout develop`
 
-11. Atualizar localmente com o rebase do github: `git pull`
+11. Atualizar localmente com o rebase do GitHub: `git pull`
 
 12. Esperar o merge rebase ser feito no GitHub.
 
-13. Após o rebase no github, fechar Issue e Pull request, então deletar a branch no GitHub.
+13. Após o rebase no GitHub, fechar Issue e Pull request, então deletar a branch no GitHub.
 
 14. Para apagar a branch localmente use: `git branch -D feature/add-validity-to-curriculum`
