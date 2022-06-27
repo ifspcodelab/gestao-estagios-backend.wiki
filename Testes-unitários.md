@@ -14,7 +14,7 @@ Um framework Java que ajuda na realização de testes. Ele é muito importante p
 
 ## Principais funcionalidades
 - **Mock:** cria uma instancia da classe de forma "mockada", como foi dito acima, será possível chamar os métodos, mas eles não serão invocados de maneira real.
-   ### Exemplo: 
+    ### Exemplo: 
 
 - **InjectMocks:** muitas vezes as classes terão dependências, para sinaliza-las é necessário usar a anotação @injectMocks, dessa forma na classe que utilizar essa anotação será injetada as dependências anotadas com o @Mock. 
    ### Exemplo: 
@@ -25,10 +25,25 @@ Um framework Java que ajuda na realização de testes. Ele é muito importante p
 - **When:** utilizado para configurar o que acontece na chamada de um método, como o seu retorno.
   ### Exemplo:  
 ## O que é o JUnit?  
-### Principais funcionalidades
+Um framework Java, assim como o Mockito, visa contribuir para a execução de testes unitários. Com ele é possível automatizar os processos de testagem de todos os testes quando uma nova versão estável do sistema for lançada, ou até mesmo a cada commit realizado, garantindo assim, a estabilidade e integridade do sistema após novas mudanças. 
+
+### Principais funcionalidades. 
 
 ## Quais testes devem ser feitos?
+- **assertTrue([mensagem], condição booleana)**:
+- **assertFalse([mensagem], condição booleana)**:
+- **assertEquals([mensagem], condição esperada, condição atual)**:
+- **assertNull ([mensagem], objeto)**:
+- **assertNotNull([mensagem], objeto)**:
+- **assertSame([mensagem], condição esperada, condição atual)**:
+- **assertNotSame([mensagem], condição esperada, condição atual)**:
 
 ## Como fazer os testes
 ### Exemplos
 ### Boas práticas 
+
+## Referências
+- https://inside.contabilizei.com.br/conceitos-basicos-sobre-mockito-73b931ce0c2c
+- https://dev.to/daienelima/mockito-como-utilizar-de-maneira-simples-4h86
+- https://medium.com/cwi-software/testando-seu-c%C3%B3digo-java-com-o-mockito-framework-8bea7287460a
+- https://www.devmedia.com.br/junit-tutorial/1432
