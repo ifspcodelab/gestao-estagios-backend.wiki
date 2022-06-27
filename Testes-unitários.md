@@ -13,16 +13,39 @@ Um framework Java que ajuda na realização de testes. Ele é muito importante p
 
 ### Principais funcionalidades
 - **Mock:** cria uma instancia da classe de forma "mockada", como foi dito acima, será possível chamar os métodos, mas eles não serão invocados de maneira real.
-    <p>Exemplo:</p>
+    <p>Exemplo: 
+    na classe CampusServiceImpl há uma dependência da classe CampusRepository, portanto na classe de testes do service, será necessário usar a anotação @Mock, para simular a instância da classe</p> 
+
+    >@Mock
+    >
+    >private CampusRepository campusRepository;
+
 
 - **InjectMocks:** muitas vezes as classes terão dependências, para sinaliza-las é necessário usar a anotação @injectMocks, dessa forma na classe que utilizar essa anotação será injetada as dependências anotadas com o @Mock. 
    <p>Exemplo:</p>
 
+    >@Mock
+    >private CampusRepository campusRepository;
+    >
+    >@InjectMocks
+    >private CampusServiceImpl campusService;
+
+
+
 - **Verify:** verifica se teve ou não alguma interação com os métodos implementados, além disso é possível verificar quantas vezes a operação ocorreu. 
    <p>Exemplo:</p>
 
+   >verify(campusRepository, times(1)).save(any(Campus.class)); 
+
+   Verifica se o método save foi chamado pelo menos uma vez com qualquer objeto da classe Campus.
+
+
 - **When:** utilizado para configurar o que acontece na chamada de um método, como o seu retorno.
   <p>Exemplo:</p>
+
+   >when(campusRepository.existsByAbbreviation(any(String.class))).thenReturn(true);
+
+   "Força" que o método existsByAbbreviation da classe CampusRepository, passando qualquer tipo de string retornará o valor true
 
 ## O que é o JUnit?  
 Um framework Java, assim como o Mockito, visa contribuir para a execução de testes unitários. Com ele é possível automatizar os processos de testagem de todos os testes quando uma nova versão estável do sistema for lançada, ou até mesmo a cada commit realizado, garantindo assim, a estabilidade e integridade do sistema após novas mudanças. 
