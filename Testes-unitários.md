@@ -59,3 +59,4 @@ Um framework Java, assim como o Mockito, visa contribuir para a execução de te
 - https://dev.to/daienelima/mockito-como-utilizar-de-maneira-simples-4h86
 - https://medium.com/cwi-software/testando-seu-c%C3%B3digo-java-com-o-mockito-framework-8bea7287460a
 - https://www.devmedia.com.br/junit-tutorial/1432
+- https://mari-azevedo.medium.com/qualidade-e-junit-introduzindo-automatiza%C3%A7%C3%A3o-de-testes-unit%C3%A1rios-do-seu-software-java-no-dia-a-dia-849611de5574
