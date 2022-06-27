@@ -74,6 +74,37 @@ Um framework Java, assim como o Mockito, visa contribuir para a execução de te
    <p>Exemplo:</p> 
 ## Quais testes devem ser feitos?
 ## Como fazer os testes
+Primeiro, é necessário configurar a classe de teste para que os testes possam ser executados com o Mockito. Isso pode ser feito ao adicionar a anotação `@RunWith` referenciando a classe `MockitoJUnitRunner.class` na classe de teste. Veja o exemplo abaixo:
+```
+@ExtendWith(MockitoExtension.class)
+public class CampusServiceTest
+```
+Na sequência, é necessário mockar as classes que são as dependências da que será testada. Para tanto, basta adicionar a anotação `@Mock`, tal como é mostrado a seguir:
+```
+    @Mock
+    private CampusRepository campusRepository;
+    @Mock
+    private CityService cityService;
+    @Mock
+    private DepartmentService departmentService;
+```
+Essas classes foram mockadas por conta de serem as dependências da classe `CampusServiceImpl`, o que pode ser observado a seguir:
+```
+   @Autowired
+    public void setCityService(CityService cityService) {
+        this.cityService = cityService;
+    }
+
+    @Autowired
+    public void setDepartmentService(DepartmentService departmentService) {
+        this.departmentService = departmentService;
+    }
+
+    @Autowired
+    public void setCampusRepository(CampusRepository campusRepository) {
+        this.campusRepository = campusRepository;
+    }
+```
 ### Boas práticas
 Uma boa forma de escrever os testes de unidade é seguir o padrão AAA. Nesse padrão, o teste unitário deve seguir três etapas:  Arrange (Preparar o teste), Act (Rodar o teste) e Assert (Verificar as asserções).
 - Na primeira etapa (Arrange) é feita a preparação de tudo que é necessário para que o teste possa ser executado. Então é nesse momento em que são simulados os comportamentos de um mock, inicializados objetos, declaradas as variáveis que serão passadas como parâmetros para o método a ser testado, etc.
