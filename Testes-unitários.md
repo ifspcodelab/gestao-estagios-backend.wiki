@@ -74,8 +74,32 @@ Um framework Java, assim como o Mockito, visa contribuir para a execução de te
    <p>Exemplo:</p> 
 ## Quais testes devem ser feitos?
 ## Como fazer os testes
-### Exemplos
-### Boas práticas 
+### Boas práticas
+Uma boa forma de escrever os testes de unidade é seguir o padrão AAA. Nesse padrão, o teste unitário deve seguir três etapas:  Arrange (Preparar o teste), Act (Rodar o teste) e Assert (Verificar as asserções).
+- Na primeira etapa (Arrange) é feita a preparação de tudo que é necessário para que o teste possa ser executado. Então é nesse momento em que são simulados os comportamentos de um mock, inicializados objetos, declaradas as variáveis que serão passadas como parâmetros para o método a ser testado, etc.
+
+- Na segunda etapa (Act) é realizada a execução do método a ser testado, sendo passado para o mesmo as variáveis e objetos definidos anteriormente.
+
+- Na última etapa (Assert) é verificado se a operação realizada na etapa anterior surtiu o resultado esperado por meio dos asserts.
+
+#### Exemplo de código no padrão AAA
+No Arrange, são construídos os objetos `state`, `city` e `campus` e é configurado o comportamento do mock `CampusRepository` para que o método `findAll` do service funcione corretamente. No Act, o método a ser testado é executado e o seu resultado é colocado na lista de campus chamada `campuses`. No Assert, é verificado se a lista de campus possui o tamanho especificado. 
+```
+ @Test
+    public void findAll() {
+        //Arrange
+        State state = StateFactoryUtils.sampleState();
+        City city = CityFactoryUtils.sampleCity(state);
+        Campus campus = CampusFactoryUtils.sampleCampus(city);
+        when(campusRepository.findAll()).thenReturn(List.of(campus));
+
+        //Act
+        List<Campus> campuses = campusService.findAll();
+
+        //Assert
+        assertThat(campuses).hasSize(1);
+    }
+```
 
 ## Referências
 - https://inside.contabilizei.com.br/conceitos-basicos-sobre-mockito-73b931ce0c2c
@@ -83,3 +107,4 @@ Um framework Java, assim como o Mockito, visa contribuir para a execução de te
 - https://medium.com/cwi-software/testando-seu-c%C3%B3digo-java-com-o-mockito-framework-8bea7287460a
 - https://www.devmedia.com.br/junit-tutorial/1432
 - https://mari-azevedo.medium.com/qualidade-e-junit-introduzindo-automatiza%C3%A7%C3%A3o-de-testes-unit%C3%A1rios-do-seu-software-java-no-dia-a-dia-849611de5574
+- https://medium.com/@alamonunes/teste-unit%C3%A1rio-e-o-padr%C3%A3o-aaa-arrange-act-assert-cb81d587368a
