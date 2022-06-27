@@ -10,34 +10,46 @@ Frameworks **Mockito** e **JUnit**.
 ## O que é o Mockito?  
 Um framework Java que ajuda na realização de testes. Ele é muito importante pois simula os métodos e as instâncias das classes. Essa simulação é chamada de mock, que pode ser traduzido como "zombaria", é um nome interessante, pois é realmente o que acontece, quando se utiliza o mock para instanciar uma classe, ela pensa que seus métodos realmente foram chamados, o que na realidade não acontece. 
 
-### Exemplificação: 
 
 ## Principais funcionalidades
 - **Mock:** cria uma instancia da classe de forma "mockada", como foi dito acima, será possível chamar os métodos, mas eles não serão invocados de maneira real.
-    ### Exemplo: 
+    <p>Exemplo:</p>
 
 - **InjectMocks:** muitas vezes as classes terão dependências, para sinaliza-las é necessário usar a anotação @injectMocks, dessa forma na classe que utilizar essa anotação será injetada as dependências anotadas com o @Mock. 
-   ### Exemplo: 
+   <p>Exemplo:</p>
 
 - **Verify:** verifica se teve ou não alguma interação com os métodos implementados, além disso é possível verificar quantas vezes a operação ocorreu. 
-   ### Exemplo: 
+   <p>Exemplo:</p>
 
 - **When:** utilizado para configurar o que acontece na chamada de um método, como o seu retorno.
-  ### Exemplo:  
+  <p>Exemplo:</p>
+
 ## O que é o JUnit?  
 Um framework Java, assim como o Mockito, visa contribuir para a execução de testes unitários. Com ele é possível automatizar os processos de testagem de todos os testes quando uma nova versão estável do sistema for lançada, ou até mesmo a cada commit realizado, garantindo assim, a estabilidade e integridade do sistema após novas mudanças. 
 
-### Principais funcionalidades. 
+### Principais funcionalidades 
 
-## Quais testes devem ser feitos?
 - **assertTrue([mensagem], condição booleana)**:
-- **assertFalse([mensagem], condição booleana)**:
-- **assertEquals([mensagem], condição esperada, condição atual)**:
-- **assertNull ([mensagem], objeto)**:
-- **assertNotNull([mensagem], objeto)**:
-- **assertSame([mensagem], condição esperada, condição atual)**:
-- **assertNotSame([mensagem], condição esperada, condição atual)**:
+   <p>Exemplo:</p>
 
+- **assertFalse([mensagem], condição booleana)**:
+   <p>Exemplo:</p>
+
+- **assertEquals([mensagem], condição esperada, condição atual)**:
+   <p>Exemplo:</p>
+
+- **assertNull ([mensagem], objeto)**:
+    <p>Exemplo:</p>
+
+- **assertNotNull([mensagem], objeto)**:
+    <p>Exemplo:</p>
+
+- **assertSame([mensagem], condição esperada, condição atual)**:
+    <p>Exemplo:</p>
+
+- **assertNotSame([mensagem], condição esperada, condição atual)**:
+   <p>Exemplo:</p> 
+## Quais testes devem ser feitos?
 ## Como fazer os testes
 ### Exemplos
 ### Boas práticas 
