@@ -73,6 +73,8 @@ Um framework Java, assim como o Mockito, visa contribuir para a execução de te
 - **assertNotSame([mensagem], condição esperada, condição atual)**:
    <p>Exemplo:</p> 
 ## Quais testes devem ser feitos?
+Devem ser criados testes para todos os possíveis comportamentos do método, como quando ele realiza a ação corretamente, lança uma exceção, etc.
+
 ## Como fazer os testes
 Primeiro, é necessário configurar a classe de teste para que os testes possam ser executados com o Mockito. Isso pode ser feito ao adicionar a anotação `@RunWith` referenciando a classe `MockitoJUnitRunner.class` na classe de teste. Veja o exemplo abaixo:
 ```
@@ -105,6 +107,23 @@ Essas classes foram mockadas por conta de serem as dependências da classe `Camp
         this.campusRepository = campusRepository;
     }
 ```
+Depois é necessário construir os testes de fato. Para tanto, basta adicionar a anotação `@Test` no método de teste. Veja um exemplo a seguir:
+```
+@Test
+public void findAllByStatus(){
+   State state = StateFactoryUtils.sampleState();
+   City city = CityFactoryUtils.sampleCity(state);
+   Campus campus = CampusFactoryUtils.sampleCampus(city);
+   when(campusRepository.findAllByStatus(any(EntityStatus.class))).thenReturn(List.of(campus));
+
+   List<Campus> campusFound = campusService.findAllByStatus(campus.getStatus());
+
+   assertThat(campusFound).hasSize(1);
+}
+
+```
+No teste acima é criado o objeto `campus`, sendo que o mesmo estará contido em uma lista retornada pelo método `findAllByStatus` quando este receber um `EntityStatus` qualquer. Observe que o comportamento do objeto mockado está sendo definido pelo método `when`. Além disso, o campus obtido na chamada do método `findAllByStatus`, que será apenas o campus criado anteriormente, será colocado em uma lista, a qual sofrerá uma verificação  se possui o tamanho especificado.
+
 ### Boas práticas
 Uma boa forma de escrever os testes de unidade é seguir o padrão AAA. Nesse padrão, o teste unitário deve seguir três etapas:  Arrange (Preparar o teste), Act (Rodar o teste) e Assert (Verificar as asserções).
 - Na primeira etapa (Arrange) é feita a preparação de tudo que é necessário para que o teste possa ser executado. Então é nesse momento em que são simulados os comportamentos de um mock, inicializados objetos, declaradas as variáveis que serão passadas como parâmetros para o método a ser testado, etc.
