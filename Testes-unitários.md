@@ -21,7 +21,7 @@ Um framework Java que ajuda na realização de testes. Ele é muito importante p
     private CampusRepository campusRepository;
     ```
 
-- **InjectMocks:** muitas vezes as classes terão dependências, para sinaliza-las é necessário usar a anotação @injectMocks, dessa forma na classe que utilizar essa anotação será injetada as dependências anotadas com o @Mock. 
+- **InjectMocks:** muitas vezes as classes terão dependências, para sinaliza-las é necessário usar a anotação `@injectMocks`, dessa forma na classe que utilizar essa anotação será injetada as dependências anotadas com o `@Mock`. 
 
     ```
     @Mock
@@ -44,7 +44,7 @@ Um framework Java que ajuda na realização de testes. Ele é muito importante p
 
    `when(campusRepository.existsByAbbreviation(any(String.class))).thenReturn(true);`
 
-   Quando o método existsByAbbreviation da classe CampusRepository, passando como argumento, qualquer valor da classe String for chamado, ele retornará o valor true.
+   Quando o método existsByAbbreviation da classe CampusRepository, passando como argumento qualquer valor da classe String for chamado, ele retornará o valor true.
 
 ## O que é o JUnit?  
 Um framework Java, assim como o Mockito, visa contribuir para a execução de testes unitários. Com ele é possível automatizar os processos de testagem de todos os testes quando uma nova versão estável do sistema for lançada, ou até mesmo a cada commit realizado, garantindo assim, a estabilidade e integridade do sistema após novas mudanças. 
@@ -71,7 +71,7 @@ public void createCampus() {}
     public void testSetLadoDoesNotAssignValueWhenLadoEqualsOrLessThanZero(int lado) {
 
         assertThrows(IllegalArgumentException.class, () -> new Quadrado(lado));
-    }7
+    }
 
 ```
 - **@BeforeEach:** determina que o método devera ser executado antes de cada @Test ou @ParemeterizedTest
@@ -84,8 +84,6 @@ public void createCampus() {}
         campusService.setDepartmentService(departmentService);
     }
 ```
-
-## Assertions
 
 ## Quais testes devem ser feitos?
 Devem ser criados testes para todos os possíveis comportamentos do método, como quando ele realiza a ação corretamente, lança uma exceção, etc.
@@ -173,3 +171,4 @@ No Arrange, são construídos os objetos `state`, `city` e `campus` e é configu
 - https://www.devmedia.com.br/junit-tutorial/1432
 - https://mari-azevedo.medium.com/qualidade-e-junit-introduzindo-automatiza%C3%A7%C3%A3o-de-testes-unit%C3%A1rios-do-seu-software-java-no-dia-a-dia-849611de5574
 - https://medium.com/@alamonunes/teste-unit%C3%A1rio-e-o-padr%C3%A3o-aaa-arrange-act-assert-cb81d587368a
+- https://junit.org/junit5/docs/current/user-guide/#overview
