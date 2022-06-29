@@ -87,7 +87,6 @@ public void createCampus() {}
 ## Biblioteca AssertJ 
 ### Principais funcionalidades 
 - **assertThat:** utilizado para comparar objetos, normalmente vem acompanhado de outros métodos, como isEqualsTo, isTrue.
-
 - **isEqualTo:** verifica se dois objetos são correspondentes.
 ```
 assertThat(campusFound.getId()).isEqualTo(campus.getId());
