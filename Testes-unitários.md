@@ -5,7 +5,7 @@ Os testes unitários visam conferir se as pequenas partes de códigos em um proj
 Automatizar a verificação da consistência de um programa, que muitas vezes pode ser demorado e bastante custoso para um projeto, além de possibilitar a diminuição de ocorrências de erros em um sistema.
 
 ## Ferramentas a serem utilizadas
-Frameworks **Mockito** e **JUnit**, além da biblioteca AssertJ.
+Frameworks **Mockito** e **JUnit**, além da biblioteca **AssertJ**.
 
 ## O que é o Mockito?  
 Um framework Java que ajuda na realização de testes. Ele é muito importante pois simula os métodos e as instâncias das classes. Essa simulação é chamada de mock, que pode ser traduzido como "zombaria", é um nome interessante, pois é realmente o que acontece, quando se utiliza o mock para instanciar uma classe, ela pensa que seus métodos realmente foram chamados, o que na realidade não acontece. 
@@ -13,8 +13,8 @@ Um framework Java que ajuda na realização de testes. Ele é muito importante p
 
 ### Principais funcionalidades
 - **Mock:** cria uma instancia da classe de forma "mockada", como foi dito acima, será possível chamar os métodos, mas eles não serão invocados de maneira real.
-    <p>Exemplo: 
-    na classe CampusServiceImpl há uma dependência da classe CampusRepository, portanto na classe de testes do service, será necessário usar a anotação @Mock, para simular a instância da classe</p> 
+    Exemplo: 
+    na classe CampusServiceImpl há uma dependência da classe CampusRepository, portanto na classe de testes do service, será necessário usar a anotação @Mock, para simular a instância da classe.
 
     ```
     @Mock
@@ -86,13 +86,35 @@ public void createCampus() {}
 ```
 ## Biblioteca AssertJ 
 ### Principais funcionalidades 
-- **assertThat:**
-- **isEqualTo:**
-- **isTrue:**
-- **isFalse:**
-- **isNotNull:**
-- **assertThatThrownBy:**
-- **isInstanceOf:**
+- **assertThat:** utilizado para comparar objetos, normalmente vem acompanhado de outros métodos, como isEqualsTo, isTrue.
+
+- **isEqualTo:** verifica se dois objetos são correspondentes.
+```
+assertThat(campusFound.getId()).isEqualTo(campus.getId());
+```
+- **isTrue:** verifica se um objeto tem o valor como verdadeiro.
+```
+ assertThat(result).isTrue();
+```
+
+- **isFalse:** verifica se um objeto tem o valor como falso.
+```
+ assertThat(result).isFalse();
+```
+
+- **isNotNull:** verifica se um objeto não é nulo.
+```
+assertThat(campusFound).isNotNull();
+```
+
+- **assertThatThrownBy:** verifica se um método chama uma exceção.
+- **isInstanceOf:** utilizado em conjunto com o assertThatThrownBy para verificar qual é a exceção lançada.
+
+```
+assertThatThrownBy(() -> campusService.create(sampleCampusCreateDto(campus)))
+                .isInstanceOf(CampusAlreadyExistsByEmailException.class);
+```
+
 ## Quais testes devem ser feitos?
 Devem ser criados testes para todos os possíveis comportamentos do método, como quando ele realiza a ação corretamente, lança uma exceção, etc.
 
@@ -180,3 +202,4 @@ No Arrange, são construídos os objetos `state`, `city` e `campus` e é configu
 - https://mari-azevedo.medium.com/qualidade-e-junit-introduzindo-automatiza%C3%A7%C3%A3o-de-testes-unit%C3%A1rios-do-seu-software-java-no-dia-a-dia-849611de5574
 - https://medium.com/@alamonunes/teste-unit%C3%A1rio-e-o-padr%C3%A3o-aaa-arrange-act-assert-cb81d587368a
 - https://junit.org/junit5/docs/current/user-guide/#overview
+- https://www.baeldung.com/introduction-to-assertj
