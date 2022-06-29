@@ -1,5 +1,5 @@
 ## O que são testes unitários?
-Os testes unitários visam conferir se as pequenas partes de códigos em um projeto estão funcionando da maneira esperada, como os métodos presentes nas classes, lembrando que deve ser testados os métodos de forma individual, sem fazer a integração entre eles. 
+Os testes unitários conferem se as pequenas partes de códigos em um projeto estão funcionando da maneira esperada, como os métodos presentes nas classes. Lembrando que deve ser testados os métodos de forma individual, sem fazer a integração entre eles. 
 
 ## Qual o objetivo dos testes? 
 Automatizar a verificação da consistência de um programa, que muitas vezes pode ser demorado e bastante custoso para um projeto, além de possibilitar a diminuição de ocorrências de erros em um sistema.
@@ -8,7 +8,7 @@ Automatizar a verificação da consistência de um programa, que muitas vezes po
 Frameworks **Mockito** e **JUnit**, além da biblioteca **AssertJ**.
 
 ## O que é o Mockito?  
-Um framework Java que ajuda na realização de testes. Ele é muito importante pois simula os métodos e as instâncias das classes. Essa simulação é chamada de mock, que pode ser traduzido como "zombaria", é um nome interessante, pois é realmente o que acontece, quando se utiliza o mock para instanciar uma classe, ela pensa que seus métodos realmente foram chamados, o que na realidade não acontece. 
+Um framework Java que ajuda na realização de testes. Ele é muito importante pois simula os métodos e as instâncias das classes. Essa simulação é chamada de mock, que pode ser traduzido como "zombaria", é um nome interessante, pois realmente é o que acontece, quando se utiliza o mock para instanciar uma classe, ela "pensa" que seus métodos realmente foram chamados, o que na realidade não acontece. 
 
 
 ### Principais funcionalidades
@@ -87,16 +87,16 @@ public void createCampus() {}
 ## Biblioteca AssertJ 
 ### Principais funcionalidades 
 - **assertThat:** utilizado para comparar objetos, normalmente vem acompanhado de outros métodos, como isEqualsTo, isTrue.
-- **isEqualTo:** verifica se dois objetos são correspondentes.
+- **isEqualTo:** verifica se dois valores são iguais.
 ```
 assertThat(campusFound.getId()).isEqualTo(campus.getId());
 ```
-- **isTrue:** verifica se um objeto tem o valor como verdadeiro.
+- **isTrue:** verifica se o valor é verdadeiro.
 ```
  assertThat(result).isTrue();
 ```
 
-- **isFalse:** verifica se um objeto tem o valor como falso.
+- **isFalse:** verifica se o valor é falso.
 ```
  assertThat(result).isFalse();
 ```
