@@ -5,7 +5,7 @@ Os testes unitários visam conferir se as pequenas partes de códigos em um proj
 Automatizar a verificação da consistência de um programa, que muitas vezes pode ser demorado e bastante custoso para um projeto, além de possibilitar a diminuição de ocorrências de erros em um sistema.
 
 ## Ferramentas a serem utilizadas
-Frameworks **Mockito** e **JUnit**.
+Frameworks **Mockito** e **JUnit**, além da biblioteca AssertJ.
 
 ## O que é o Mockito?  
 Um framework Java que ajuda na realização de testes. Ele é muito importante pois simula os métodos e as instâncias das classes. Essa simulação é chamada de mock, que pode ser traduzido como "zombaria", é um nome interessante, pois é realmente o que acontece, quando se utiliza o mock para instanciar uma classe, ela pensa que seus métodos realmente foram chamados, o que na realidade não acontece. 
@@ -84,7 +84,15 @@ public void createCampus() {}
         campusService.setDepartmentService(departmentService);
     }
 ```
-
+## Biblioteca AssertJ 
+### Principais funcionalidades 
+- **assertThat:**
+- **isEqualTo:**
+- **isTrue:**
+- **isFalse:**
+- **isNotNull:**
+- **assertThatThrownBy:**
+- **isInstanceOf:**
 ## Quais testes devem ser feitos?
 Devem ser criados testes para todos os possíveis comportamentos do método, como quando ele realiza a ação corretamente, lança uma exceção, etc.
 
