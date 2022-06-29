@@ -16,62 +16,77 @@ Um framework Java que ajuda na realização de testes. Ele é muito importante p
     <p>Exemplo: 
     na classe CampusServiceImpl há uma dependência da classe CampusRepository, portanto na classe de testes do service, será necessário usar a anotação @Mock, para simular a instância da classe</p> 
 
-    >@Mock
-    >
-    >private CampusRepository campusRepository;
-
+    ```
+    @Mock
+    private CampusRepository campusRepository;
+    ```
 
 - **InjectMocks:** muitas vezes as classes terão dependências, para sinaliza-las é necessário usar a anotação @injectMocks, dessa forma na classe que utilizar essa anotação será injetada as dependências anotadas com o @Mock. 
-   <p>Exemplo:</p>
 
-    >@Mock
-    >private CampusRepository campusRepository;
-    >
-    >@InjectMocks
-    >private CampusServiceImpl campusService;
-
+    ```
+    @Mock
+    private CampusRepository campusRepository;
+    
+    @InjectMocks
+    private CampusServiceImpl campusService;
+    ```
 
 
 - **Verify:** verifica se teve ou não alguma interação com os métodos implementados, além disso é possível verificar quantas vezes a operação ocorreu. 
-   <p>Exemplo:</p>
+         
+    `verify(campusRepository, times(1)).save(any(Campus.class));`
+     
 
-   >verify(campusRepository, times(1)).save(any(Campus.class)); 
-
-   Verifica se o método save foi chamado pelo menos uma vez com qualquer objeto da classe Campus.
+    Verifica se o método save foi chamado pelo menos uma vez com qualquer objeto da classe Campus.
 
 
 - **When:** utilizado para configurar o que acontece na chamada de um método, como o seu retorno.
-  <p>Exemplo:</p>
 
-   >when(campusRepository.existsByAbbreviation(any(String.class))).thenReturn(true);
+   `when(campusRepository.existsByAbbreviation(any(String.class))).thenReturn(true);`
 
-   "Força" que o método existsByAbbreviation da classe CampusRepository, passando qualquer tipo de string retornará o valor true
+   Quando o método existsByAbbreviation da classe CampusRepository, passando como argumento, qualquer valor da classe String for chamado, ele retornará o valor true.
 
 ## O que é o JUnit?  
 Um framework Java, assim como o Mockito, visa contribuir para a execução de testes unitários. Com ele é possível automatizar os processos de testagem de todos os testes quando uma nova versão estável do sistema for lançada, ou até mesmo a cada commit realizado, garantindo assim, a estabilidade e integridade do sistema após novas mudanças. 
 
 ### Principais funcionalidades 
 
-- **assertTrue([mensagem], condição booleana)**:
-   <p>Exemplo:</p>
+- **@ExtendWith:** determina extensões a serem utilizadas dentro da classe de testes
+```
+@ExtendWith(MockitoExtension.class)
+public class CampusServiceTest {}
+```
 
-- **assertFalse([mensagem], condição booleana)**:
-   <p>Exemplo:</p>
+- **@Test:** determina que será um método de teste
+```
+@Test
+public void createCampus() {}
+```
+- **@ParameterizedTest:** com essa anotação é possível rodar os testes múltiplas vezes com valores diferente**
+- **@ValueSource:** utilizado em conjunto com o @ParameterizedTest, com ele é possível determinar um array de valores a serem testados.
 
-- **assertEquals([mensagem], condição esperada, condição atual)**:
-   <p>Exemplo:</p>
+```
+ @ParameterizedTest
+    @ValueSource(ints = {0, -2})
+    public void testSetLadoDoesNotAssignValueWhenLadoEqualsOrLessThanZero(int lado) {
 
-- **assertNull ([mensagem], objeto)**:
-    <p>Exemplo:</p>
+        assertThrows(IllegalArgumentException.class, () -> new Quadrado(lado));
+    }7
 
-- **assertNotNull([mensagem], objeto)**:
-    <p>Exemplo:</p>
+```
+- **@BeforeEach:** determina que o método devera ser executado antes de cada @Test ou @ParemeterizedTest
 
-- **assertSame([mensagem], condição esperada, condição atual)**:
-    <p>Exemplo:</p>
+```
+  @BeforeEach
+    public void setUp() {
+        campusService = new CampusServiceImpl(campusRepository);
+        campusService.setCityService(cityService);
+        campusService.setDepartmentService(departmentService);
+    }
+```
 
-- **assertNotSame([mensagem], condição esperada, condição atual)**:
-   <p>Exemplo:</p> 
+## Assertions
+
 ## Quais testes devem ser feitos?
 Devem ser criados testes para todos os possíveis comportamentos do método, como quando ele realiza a ação corretamente, lança uma exceção, etc.
 
